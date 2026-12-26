@@ -3,10 +3,10 @@
 Herramientas de JSoft Solutions para diagnosticar, limpiar y reparar equipos con Windows 10 y 11 de 64 bits.
 
 <!-- descargas:inicio -->
-[![Descargar instalador para Windows](https://img.shields.io/badge/Descargar-Instalador-087A55?style=for-the-badge)](https://github.com/chemo94/colibr-_mantenimientopc/releases)
-[![Descargar versión portable para Windows](https://img.shields.io/badge/Descargar-Versi%C3%B3n_portable-145DA0?style=for-the-badge)](https://github.com/chemo94/colibr-_mantenimientopc/releases)
+[![Descargar instalador para Windows](https://img.shields.io/badge/Descargar-Instalador-087A55?style=for-the-badge)](https://github.com/chemo94/colibr-_mantenimientopc/releases/download/v1.0.0-beta.7/Colibri-Beta-Instalador.exe)
+[![Descargar versión portable para Windows](https://img.shields.io/badge/Descargar-Versi%C3%B3n_portable-145DA0?style=for-the-badge)](https://github.com/chemo94/colibr-_mantenimientopc/releases/download/v1.0.0-beta.7/Colibri.exe)
 
-**Versión en preparación** · [Notas de la versión](https://github.com/chemo94/colibr-_mantenimientopc/releases) · [Compilar desde el código](#compilar) · [Licencia](LICENSE.md)
+**Versión 1.0.0-beta.7** · [Notas de la versión](https://github.com/chemo94/colibr-_mantenimientopc/releases/tag/v1.0.0-beta.7) · [Compilar desde el código](#compilar) · [Licencia](LICENSE.md)
 
 <!-- descargas:fin -->
 
