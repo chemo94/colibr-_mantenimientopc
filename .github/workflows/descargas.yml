@@ -1,0 +1,38 @@
+name: Actualizar descargas del README
+
+on:
+  release:
+    types: [published, edited, deleted, unpublished, released]
+  workflow_dispatch:
+  workflow_call:
+  schedule:
+    # Reintenta si los ejecutables se adjuntaron después de publicar.
+    - cron: '23 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: descargas-readme
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Buscar la publicación más reciente con ambos ejecutables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          python3 herramientas/descargas.py < "$RUNNER_TEMP/releases.json"
+      - name: Publicar cambios en el README
+        run: |
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'docs: actualiza las descargas de Colibrí'
+          git push

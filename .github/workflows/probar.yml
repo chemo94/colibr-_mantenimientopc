@@ -1,0 +1,32 @@
+name: Probar Colibrí
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Probar y compilar en Windows x64
+        shell: pwsh
+        run: |
+          rustup default stable-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --locked
+          if ($LASTEXITCODE) { exit 1 }
+          ./construir.ps1
+          if ($LASTEXITCODE) { exit 1 }
